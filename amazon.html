@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Clone Project</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { background-color: #f2f2f2; }
+    header { background-color: #131921; color: white; }
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 20px;
+    }
+    .logo img { width: 110px; }
+    .search-box { flex: 1; display: flex; margin: 0 20px; }
+    .search-box input { width: 100%; padding: 7px; border: none; }
+    .search-box button { background: #febd69; border: none; padding: 7px 12px; cursor: pointer; }
+    .nav-links a { color: white; text-decoration: none; margin-left: 20px; font-size: 14px; }
+    .nav-links a:hover { text-decoration: underline; }
+    .cart-count {
+      background: red; border-radius: 50%; padding: 2px 7px;
+      font-size: 12px; margin-left: 5px;
+    }
+    .hero {
+      background: url("https://images-eu.ssl-images-amazon.com/images/G/31/img24/Events/GW/Sept/GW_hero_PC1x._CB567799233_.jpg") no-repeat center center/cover;
+      height: 280px; display: flex; align-items: center; justify-content: center;
+      color: white; text-shadow: 1px 1px 4px black;
+    }
+    .hero h1 { font-size: 32px; }
+    .section-title { margin: 20px; font-size: 22px; }
+    .products {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px; padding: 0 20px 30px;
+    }
+    .product-card {
+      background: white; padding: 15px; border: 1px solid #ddd; border-radius: 6px;
+      text-align: center; transition: 0.3s; cursor: pointer;
+    }
+    .product-card:hover { transform: scale(1.03); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+    .product-card img {
+      width: 100%; height: 200px; object-fit: contain; margin-bottom: 10px;
+    }
+    .product-card h3 { font-size: 16px; margin-bottom: 5px; }
+    .product-card p { color: green; font-weight: bold; margin-bottom: 10px; }
+    .product-card button {
+      background: #febd69; border: none; padding: 8px 14px; cursor: pointer; border-radius: 4px;
+    }
+    .product-card button:hover { background: #f90; }
+    footer {
+      background: #131921; color: white; text-align: center; padding: 12px; font-size: 14px;
+    }
+    @media (max-width: 600px) {
+      .search-box { flex-direction: column; }
+      .search-box input { margin-bottom: 8px; }
+      .hero h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo"></a>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Amazon Clone...">
+        <button onclick="searchProducts()">Search</button>
+      </div>
+      <div class="nav-links">
+        <a href="#">Hello, Sign in</a>
+        <a href="#">Orders</a>
+        <a href="#">Cart 🛒<span id="cartCount" class="cart-count">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Welcome to My Amazon Clone</h1>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main>
+    <h2 class="section-title">Top Picks for You</h2>
+    <div class="products" id="productContainer">
+
+      <div class="product-card" data-name="alchemist book" onclick="openLink('https://www.amazon.in/dp/8172234988')">
+        <img src="https://m.media-amazon.com/images/I/81l3rZK4lnL._AC_UF894,1000_QL80_.jpg" alt="Book">
+        <h3>The Alchemist</h3>
+        <p>₹299</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="wireless headphones" onclick="openLink('https://www.amazon.in/dp/B09V7VJ2YH')">
+        <img src="https://m.media-amazon.com/images/I/71y6cJRlBML._AC_UL480_FMwebp_QL65_.jpg" alt="Headphones">
+        <h3>Wireless Headphones</h3>
+        <p>₹1,499</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="smart watch" onclick="openLink('https://www.amazon.in/dp/B0CGLQYY91')">
+        <img src="https://m.media-amazon.com/images/I/61CZ3f27Y5L._AC_UL480_FMwebp_QL65_.jpg" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p>₹2,999</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="smartphone" onclick="openLink('https://www.amazon.in/dp/B0D4Y4L45P')">
+        <img src="https://m.media-amazon.com/images/I/71-Su4Wr0HL._AC_UL480_FMwebp_QL65_.jpg" alt="Smartphone">
+        <h3>Smartphone</h3>
+        <p>₹12,999</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="running shoes" onclick="openLink('https://www.amazon.in/dp/B09RZFH4L5')">
+        <img src="https://m.media-amazon.com/images/I/71J-NVfpG-L._AC_UL480_FMwebp_QL65_.jpg" alt="Shoes">
+        <h3>Running Shoes</h3>
+        <p>₹1,999</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="backpack bag" onclick="openLink('https://www.amazon.in/dp/B08L5VHHZ5')">
+        <img src="https://m.media-amazon.com/images/I/91f60PcgXzL._AC_UL480_FMwebp_QL65_.jpg" alt="Bag">
+        <h3>Backpack</h3>
+        <p>₹799</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="laptop" onclick="openLink('https://www.amazon.in/dp/B0D5ZXPNPW')">
+        <img src="https://m.media-amazon.com/images/I/71m0H6rE05L._AC_UL480_FMwebp_QL65_.jpg" alt="Laptop">
+        <h3>Laptop</h3>
+        <p>₹45,999</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-name="tablet" onclick="openLink('https://www.amazon.in/dp/B0CJZLGS12')">
+        <img src="https://m.media-amazon.com/images/I/71geVdy6-OS._AC_UL480_FMwebp_QL65_.jpg" alt="Tablet">
+        <h3>Tablet</h3>
+        <p>₹14,999</p>
+        <button onclick="addToCart(event)">Add to Cart</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Amazon Clone | Made by Rashi Srivastava</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    let cartCount = 0;
+
+    function addToCart(event) {
+      event.stopPropagation(); // stop opening Amazon when clicking button
+      cartCount++;
+      document.getElementById("cartCount").innerText = cartCount;
+    }
+
+    function searchProducts() {
+      let input = document.getElementById("searchInput").value.toLowerCase();
+      let products = document.getElementById("productContainer").children;
+
+      for (let product of products) {
+        let name = product.getAttribute("data-name");
+        if (name.includes(input)) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      }
+    }
+
+    function openLink(url) {
+      window.open(url, "_blank");
+    }
+  </script>
+
+</body>
+</html>
